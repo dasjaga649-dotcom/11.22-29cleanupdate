@@ -562,7 +562,6 @@ function App() {
           </div>
         ))}
 
-        {isLoading && <LoadingMessage />}
       </div>
 
       {/* Chat Input Form with Menu */}

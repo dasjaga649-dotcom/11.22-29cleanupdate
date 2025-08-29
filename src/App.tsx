@@ -379,8 +379,7 @@ function App() {
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`HTTP error! status: ${response.status}. Response: ${errorText}`);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
       // Read body ONCE, then attempt JSON parse; avoids 'body stream already read'

@@ -6,7 +6,24 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Document as DocxDocument, Packer, Paragraph, HeadingLevel, TextRun, ExternalHyperlink, Table as DocxTable, TableRow, TableCell, WidthType } from 'docx';
 import { User, Building, Settings, Briefcase, BarChart, Trophy, Laptop, Phone } from "lucide-react";
+import lottie, { AnimationItem } from 'lottie-web';
 
+
+// Transparent Lottie overlay on page while loading
+const LottieOverlay: React.FC<{ url: string }> = ({ url }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    let anim: AnimationItem | null = null;
+    anim = lottie.loadAnimation({ container: ref.current, renderer: 'svg', loop: true, autoplay: true, path: url, rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true } });
+    return () => { try { anim?.destroy(); } catch { /* ignore */ } };
+  }, [url]);
+  return (
+    <div className="lottie-page-overlay" aria-hidden="true">
+      <div ref={ref} className="lottie-holder" />
+    </div>
+  );
+};
 
 // Configure marked for better rendering and security
 marked.setOptions({
@@ -478,6 +495,9 @@ function App() {
     return (
       <div className="client-page">
         <Navigation currentPage={currentPage} onNavigate={handleNavigation} />
+        {isLoading && (
+          <LottieOverlay url="https://cdn.builder.io/o/assets%2Fb9f613f677ac4bd5b4c757d2b630b1aa%2F69d72ebf69df4f45805cd8be45c405d7?alt=media&token=0a3e7820-90d8-4994-9e80-a3331cabd2e3&apiKey=b9f613f677ac4bd5b4c757d2b630b1aa" />
+        )}
 
         {/* Main Content */}
         <main className="client-main">
@@ -550,6 +570,9 @@ function App() {
   return (
     <div className="bg-white body" id='body'>
       <Navigation currentPage={currentPage} onNavigate={handleNavigation} />
+      {isLoading && (
+        <LottieOverlay url="https://cdn.builder.io/o/assets%2Fb9f613f677ac4bd5b4c757d2b630b1aa%2F69d72ebf69df4f45805cd8be45c405d7?alt=media&token=0a3e7820-90d8-4994-9e80-a3331cabd2e3&apiKey=b9f613f677ac4bd5b4c757d2b630b1aa" />
+      )}
       {/* Chat History Panel */}
       <div id="chat-history" className="chat-history-container">
         {messages.map((message) => (

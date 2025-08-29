@@ -368,7 +368,7 @@ function App() {
 
     try {
       // Use Vite env (preferred) with CRA fallback, then localhost
-      const apiEndpoint = (import.meta as any).env?.VITE_API_ENDPOINT || (process as any)?.env?.REACT_APP_API_ENDPOINT || 'http://localhost:3001/query';
+      const apiEndpoint = (import.meta as any).env?.VITE_API_ENDPOINT || (typeof process !== 'undefined' && (process as any)?.env?.REACT_APP_API_ENDPOINT) || 'http://localhost:3001/query';
 
       const response = await fetch(apiEndpoint, {
         method: 'POST',

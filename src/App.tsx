@@ -7,53 +7,6 @@ import html2canvas from 'html2canvas';
 import { Document as DocxDocument, Packer, Paragraph, HeadingLevel, TextRun, ExternalHyperlink, Table as DocxTable, TableRow, TableCell, WidthType } from 'docx';
 import { User, Building, Settings, Briefcase, BarChart, Trophy, Laptop, Phone } from "lucide-react";
 
-// Small flying parrot loader used while searching
-const ParrotLoader: React.FC = () => (
-  <div className="parrot-flight" aria-label="Loading">
-    <svg className="parrot-svg" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <linearGradient id="parrotGrad" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="10%" stopColor="#1192EE" />
-          <stop offset="100%" stopColor="#FF9D00" />
-        </linearGradient>
-      </defs>
-      <g>
-        <ellipse cx="18" cy="16" rx="10" ry="6" fill="url(#parrotGrad)" />
-        <circle cx="42" cy="14" r="5" fill="url(#parrotGrad)" />
-        <circle cx="44.5" cy="13.5" r="3.2" fill="#ffffff" />
-        <circle cx="45.7" cy="13.5" r="1.1" fill="#111827" />
-        <path d="M48 16c2 0 3 2 2.2 3.2-1.2 1.7-4.2 0.8-5.2-0.6" fill="#FF9D00" />
-        <path className="wing" d="M22 12c6 2 10 4 14 7-6 0-12-1-18-3 1.5-2 2-3 4-4z" fill="url(#parrotGrad)" />
-        <path className="wing right" d="M30 11c5 2 8 4 12 7-3 0-9-1-14-2 1-2 1-3 2-5z" fill="url(#parrotGrad)" />
-        <path d="M6 16c6 1 10 1 16 0-4 3-9 4-16 4 2-2 2-3 0-4z" fill="url(#parrotGrad)" />
-      </g>
-    </svg>
-  </div>
-);
-
-// Full-page golden eagle overlay while loading
-const EagleOverlay: React.FC = () => (
-  <div className="eagle-overlay" aria-hidden="true">
-    <svg className="eagle-svg" viewBox="0 0 160 80" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="eagleGrad" x1="0" y1="0" x2="160" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#8B5E34" />
-          <stop offset="100%" stopColor="#DAA520" />
-        </linearGradient>
-      </defs>
-      <g fill="url(#eagleGrad)">
-        <ellipse cx="60" cy="40" rx="28" ry="14" />
-        <ellipse cx="108" cy="34" rx="10" ry="10" />
-        <circle cx="116" cy="32" r="3.2" fill="#fff" />
-        <circle cx="118.5" cy="32" r="1.2" fill="#111827" />
-        <path d="M124 38c6 2 8 8 1 10-4 1-7-1-9-3" fill="#DAA520" />
-        <path className="eagle-wing" d="M48 30c20 6 36 12 52 22-22 0-42-3-64-10 4-6 6-9 12-12z" />
-        <path className="eagle-wing right" d="M70 28c16 6 26 12 40 22-10 0-28-2-44-6 3-6 4-9 4-16z" />
-        <path d="M10 40c18 2 30 2 48 0-12 8-26 10-48 10 6-4 6-7 0-10z" />
-      </g>
-    </svg>
-  </div>
-);
 
 // Configure marked for better rendering and security
 marked.setOptions({
@@ -525,7 +478,6 @@ function App() {
     return (
       <div className="client-page">
         <Navigation currentPage={currentPage} onNavigate={handleNavigation} />
-      {isLoading && <EagleOverlay />}
 
         {/* Main Content */}
         <main className="client-main">
@@ -598,7 +550,6 @@ function App() {
   return (
     <div className="bg-white body" id='body'>
       <Navigation currentPage={currentPage} onNavigate={handleNavigation} />
-      {isLoading && <EagleOverlay />}
       {/* Chat History Panel */}
       <div id="chat-history" className="chat-history-container">
         {messages.map((message) => (
@@ -1480,10 +1431,8 @@ const LoadingMessage: React.FC = () => {
   return (
     <div className="flex justify-start">
       <div className="rounded-xl rounded-bl-none p-4 shadow-md max-w-sm bg-white">
-        <div className="flex space-x-2 animate-pulse">
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+        <div className="flex items-center justify-center">
+          <div className="orb-loader" aria-label="Loading"></div>
         </div>
       </div>
     </div>

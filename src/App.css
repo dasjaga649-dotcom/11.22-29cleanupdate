@@ -697,6 +697,11 @@
   z-index: 30;
 }
 
+/* Transparent page Lottie overlay while searching */
+.lottie-page-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; background: transparent; z-index: 120; }
+.lottie-holder { width: 160px; height: 160px; background: transparent; animation: lottieFloat 2.2s ease-in-out infinite; }
+@keyframes lottieFloat { 0%,100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
+
 /* CLIENT PAGE STYLES */
 .client-page {
   height: 100vh;

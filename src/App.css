@@ -704,7 +704,7 @@
 @keyframes lottieFloat { 0%,100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
 
 /* Left-aligned loader at start of replies */
-.lottie-chat-overlay { position: absolute; top: 0.5rem; left: 0; pointer-events: none; z-index: 40; background: transparent; }
+.lottie-inline { display: inline-block; background: transparent; pointer-events: none; }
 
 /* CLIENT PAGE STYLES */
 .client-page {

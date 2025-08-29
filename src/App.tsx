@@ -7,6 +7,24 @@ import html2canvas from 'html2canvas';
 import { Document as DocxDocument, Packer, Paragraph, HeadingLevel, TextRun, ExternalHyperlink, Table as DocxTable, TableRow, TableCell, WidthType } from 'docx';
 import { User, Building, Settings, Briefcase, BarChart, Trophy, Laptop, Phone } from "lucide-react";
 
+// Small flying parrot loader used while searching
+const ParrotLoader: React.FC = () => (
+  <div className="parrot-flight" aria-label="Loading">
+    <svg className="parrot-svg" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g>
+        <ellipse cx="18" cy="16" rx="10" ry="6" fill="#ef4444" />
+        <circle cx="42" cy="14" r="5" fill="#ef4444" />
+        <circle cx="44.5" cy="13.5" r="3.2" fill="#ffffff" />
+        <circle cx="45.7" cy="13.5" r="1.1" fill="#111827" />
+        <path d="M48 16c2 0 3 2 2.2 3.2-1.2 1.7-4.2 0.8-5.2-0.6" fill="#fcd34d" />
+        <path className="wing" d="M22 12c6 2 10 4 14 7-6 0-12-1-18-3 1.5-2 2-3 4-4z" fill="#2563eb" />
+        <path className="wing right" d="M30 11c5 2 8 4 12 7-3 0-9-1-14-2 1-2 1-3 2-5z" fill="#1e40af" />
+        <path d="M6 16c6 1 10 1 16 0-4 3-9 4-16 4 2-2 2-3 0-4z" fill="#f59e0b" />
+      </g>
+    </svg>
+  </div>
+);
+
 // Configure marked for better rendering and security
 marked.setOptions({
   async: false,
@@ -507,11 +525,7 @@ function App() {
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <div className="searching-animation" aria-label="Loading">
-                      <span className="dot"></span>
-                      <span className="dot"></span>
-                      <span className="dot"></span>
-                    </div>
+                    <ParrotLoader />
                   ) : (
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -608,11 +622,7 @@ function App() {
                 disabled={isLoading}
               >
                 {isLoading ? (
-                  <div className="searching-animation" aria-label="Loading">
-                    <span className="dot"></span>
-                    <span className="dot"></span>
-                    <span className="dot"></span>
-                  </div>
+                  <ParrotLoader />
                 ) : (
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />

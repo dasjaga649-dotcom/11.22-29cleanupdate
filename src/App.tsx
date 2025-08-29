@@ -383,22 +383,20 @@ function App() {
         throw new Error(`HTTP error! status: ${response.status}. Response: ${errorText}`);
       }
 
-      // Try to parse as JSON first, fallback to text
+      // Read body ONCE, then attempt JSON parse; avoids 'body stream already read'
+      const contentType = response.headers.get('content-type') || '';
+      const rawText = await response.text();
       let botResponse: BotResponse;
-      const contentType = response.headers.get('content-type');
-
-      try {
-        if (contentType && contentType.includes('application/json')) {
-          const jsonData = await response.json();
+      if (contentType.includes('application/json')) {
+        try {
+          const jsonData = JSON.parse(rawText);
           botResponse = parseJsonResponse(jsonData);
-        } else {
-          const textData = await response.text();
-          botResponse = parseTextResponse(textData);
+        } catch (e) {
+          console.warn('JSON parse failed, using text renderer:', e);
+          botResponse = parseTextResponse(rawText);
         }
-      } catch (parseError) {
-        console.warn('Failed to parse response, using fallback:', parseError);
-        const fallbackText = await response.text().catch(() => 'Failed to get response');
-        botResponse = { answer: fallbackText };
+      } else {
+        botResponse = parseTextResponse(rawText);
       }
 
       const botMessage: Message = {

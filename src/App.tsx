@@ -569,13 +569,6 @@ function App() {
       <Navigation currentPage={currentPage} onNavigate={handleNavigation} />
       {/* Chat History Panel */}
       <div id="chat-history" className="chat-history-container">
-        {isLoading && (
-          <LottieOverlay
-            url="https://cdn.builder.io/o/assets%2Fb9f613f677ac4bd5b4c757d2b630b1aa%2F69d72ebf69df4f45805cd8be45c405d7?alt=media&token=0a3e7820-90d8-4994-9e80-a3331cabd2e3&apiKey=b9f613f677ac4bd5b4c757d2b630b1aa"
-            className="lottie-chat-overlay"
-            size={96}
-          />
-        )}
         {messages.map((message) => (
           <div key={message.id}>
             {message.isUser ? (
@@ -585,6 +578,20 @@ function App() {
             )}
           </div>
         ))}
+
+        {isLoading && (
+          <div className="flex items-start justify-center">
+            <div className="max-w-3xl w-full">
+              <div className="px-4 py-2">
+                <LottieOverlay
+                  url="https://cdn.builder.io/o/assets%2Fb9f613f677ac4bd5b4c757d2b630b1aa%2F69d72ebf69df4f45805cd8be45c405d7?alt=media&token=0a3e7820-90d8-4994-9e80-a3331cabd2e3&apiKey=b9f613f677ac4bd5b4c757d2b630b1aa"
+                  className="lottie-inline"
+                  size={80}
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
       </div>
 

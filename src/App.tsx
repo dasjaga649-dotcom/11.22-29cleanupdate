@@ -525,7 +525,11 @@ function App() {
                   disabled={isLoading}
                 >
                   {isLoading ? (
-                    <ParrotLoader />
+                    <div className="searching-animation" aria-label="Loading">
+                      <span className="dot"></span>
+                      <span className="dot"></span>
+                      <span className="dot"></span>
+                    </div>
                   ) : (
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -622,7 +626,11 @@ function App() {
                 disabled={isLoading}
               >
                 {isLoading ? (
-                  <ParrotLoader />
+                  <div className="searching-animation" aria-label="Loading">
+                    <span className="dot"></span>
+                    <span className="dot"></span>
+                    <span className="dot"></span>
+                  </div>
                 ) : (
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
@@ -1440,11 +1448,7 @@ const LoadingMessage: React.FC = () => {
   return (
     <div className="flex justify-start">
       <div className="rounded-xl rounded-bl-none p-4 shadow-md max-w-sm bg-white">
-        <div className="flex space-x-2 animate-pulse">
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-        </div>
+        <div className="parrot-fly-across"><ParrotLoader /></div>
       </div>
     </div>
   );

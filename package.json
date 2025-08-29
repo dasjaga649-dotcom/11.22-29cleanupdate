@@ -9,11 +9,12 @@
     "@testing-library/user-event": "^13.5.0",
     "@types/jest": "^27.5.2",
     "@types/marked": "^5.0.2",
-    "@types/node": "^16.18.126",
+    "@types/node": "^22.12.0",
     "cors": "^2.8.5",
     "docx": "^9.5.1",
     "html2canvas": "^1.4.1",
     "jspdf": "^3.0.2",
+    "lottie-web": "^5.13.0",
     "lucide-react": "^0.542.0",
     "marked": "^16.2.0",
     "react": "^19.1.1",
@@ -23,10 +24,10 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "eslintConfig": {
     "extends": [
@@ -49,8 +50,10 @@
   "devDependencies": {
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.2",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.12"
+    "tailwindcss": "^4.1.12",
+    "vite": "^7.1.3"
   }
 }

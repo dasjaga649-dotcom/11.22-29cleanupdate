@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { marked } from 'marked';
 import './App.css';
 import Navigation from './components/Navigation';
@@ -6,6 +6,24 @@ import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { Document as DocxDocument, Packer, Paragraph, HeadingLevel, TextRun, ExternalHyperlink, Table as DocxTable, TableRow, TableCell, WidthType } from 'docx';
 import { User, Building, Settings, Briefcase, BarChart, Trophy, Laptop, Phone } from "lucide-react";
+import lottie, { AnimationItem } from 'lottie-web';
+
+
+// Transparent Lottie overlay on page while loading
+const LottieOverlay: React.FC<{ url: string; className?: string; size?: number }> = ({ url, className, size = 160 }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    let anim: AnimationItem | null = null;
+    anim = lottie.loadAnimation({ container: ref.current, renderer: 'svg', loop: true, autoplay: true, path: url, rendererSettings: { preserveAspectRatio: 'xMidYMid meet', progressiveLoad: true } });
+    return () => { try { anim?.destroy(); } catch { /* ignore */ } };
+  }, [url]);
+  return (
+    <div className={className || "lottie-page-overlay"} aria-hidden="true">
+      <div ref={ref} className="lottie-holder" style={{ width: size, height: size }} />
+    </div>
+  );
+};
 
 // Configure marked for better rendering and security
 marked.setOptions({
@@ -349,8 +367,8 @@ function App() {
     setIsLoading(true);
 
     try {
-      // Use environment variable for API endpoint, fallback to localhost
-      const apiEndpoint = process.env.REACT_APP_API_ENDPOINT || 'http://localhost:3001/query';
+      // Use Vite env (preferred) with CRA fallback, then localhost
+      const apiEndpoint = (import.meta as any).env?.VITE_API_ENDPOINT || (typeof process !== 'undefined' && (process as any)?.env?.REACT_APP_API_ENDPOINT) || 'http://localhost:3001/query';
 
       const response = await fetch(apiEndpoint, {
         method: 'POST',
@@ -361,26 +379,23 @@ function App() {
       });
 
       if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`HTTP error! status: ${response.status}. Response: ${errorText}`);
+        throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // Try to parse as JSON first, fallback to text
+      // Read body ONCE, then attempt JSON parse; avoids 'body stream already read'
+      const contentType = response.headers.get('content-type') || '';
+      const rawText = await response.text();
       let botResponse: BotResponse;
-      const contentType = response.headers.get('content-type');
-
-      try {
-        if (contentType && contentType.includes('application/json')) {
-          const jsonData = await response.json();
+      if (contentType.includes('application/json')) {
+        try {
+          const jsonData = JSON.parse(rawText);
           botResponse = parseJsonResponse(jsonData);
-        } else {
-          const textData = await response.text();
-          botResponse = parseTextResponse(textData);
+        } catch (e) {
+          console.warn('JSON parse failed, using text renderer:', e);
+          botResponse = parseTextResponse(rawText);
         }
-      } catch (parseError) {
-        console.warn('Failed to parse response, using fallback:', parseError);
-        const fallbackText = await response.text().catch(() => 'Failed to get response');
-        botResponse = { answer: fallbackText };
+      } else {
+        botResponse = parseTextResponse(rawText);
       }
 
       const botMessage: Message = {
@@ -502,8 +517,7 @@ function App() {
                   className={`client-search-input${isLoading ? ' searching' : ''}`}
                 />
                 <button
-                  type={inputValue.trim() ? 'submit' : 'button'}
-                  onClick={!inputValue.trim() && !isLoading ? () => console.log('Voice input placeholder clicked') : undefined}
+                  type="submit"
                   className={`search-send-button${isLoading ? ' searching' : ''}`}
                   disabled={isLoading}
                 >
@@ -513,14 +527,9 @@ function App() {
                       <span className="dot"></span>
                       <span className="dot"></span>
                     </div>
-                  ) : inputValue.trim() ? (
+                  ) : (
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                    </svg>
-                  ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                      <path d="M12 14a3 3 0 003-3V7a3 3 0 10-6 0v4a3 3 0 003 3z" />
-                      <path d="M19 11a1 1 0 10-2 0 5 5 0 11-10 0 1 1 0 10-2 0 7 7 0 006 6.92V21a1 1 0 102 0v-3.08A7 7 0 0019 11z" />
                     </svg>
                   )}
                 </button>
@@ -567,7 +576,20 @@ function App() {
           </div>
         ))}
 
-        {isLoading && <LoadingMessage />}
+        {isLoading && (
+          <div className="flex items-start justify-center">
+            <div className="max-w-3xl w-full">
+              <div className="px-4 py-2">
+                <LottieOverlay
+                  url="https://cdn.builder.io/o/assets%2Fb9f613f677ac4bd5b4c757d2b630b1aa%2F69d72ebf69df4f45805cd8be45c405d7?alt=media&token=0a3e7820-90d8-4994-9e80-a3331cabd2e3&apiKey=b9f613f677ac4bd5b4c757d2b630b1aa"
+                  className="lottie-inline"
+                  size={80}
+                />
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
 
       {/* Chat Input Form with Menu */}
@@ -609,8 +631,7 @@ function App() {
               </button> */}
 
               <button
-                type={inputValue.trim() ? 'submit' : 'button'}
-                onClick={!inputValue.trim() && !isLoading ? () => console.log('Voice input placeholder clicked') : undefined}
+                type="submit"
                 className={`chat-send-button${isLoading ? ' searching' : ''}`}
                 disabled={isLoading}
               >
@@ -620,14 +641,9 @@ function App() {
                     <span className="dot"></span>
                     <span className="dot"></span>
                   </div>
-                ) : inputValue.trim() ? (
+                ) : (
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor" className="w-5 h-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-                  </svg>
-                ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                    <path d="M12 14a3 3 0 003-3V7a3 3 0 10-6 0v4a3 3 0 003 3z" />
-                    <path d="M19 11a1 1 0 10-2 0 5 5 0 11-10 0 1 1 0 10-2 0 7 7 0 006 6.92V21a1 1 0 102 0v-3.08A7 7 0 0019 11z" />
                   </svg>
                 )}
               </button>
@@ -1442,10 +1458,8 @@ const LoadingMessage: React.FC = () => {
   return (
     <div className="flex justify-start">
       <div className="rounded-xl rounded-bl-none p-4 shadow-md max-w-sm bg-white">
-        <div className="flex space-x-2 animate-pulse">
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
-          <div className="w-2 h-2 bg-gray-400 rounded-full"></div>
+        <div className="flex items-center justify-center">
+          <div className="orb-loader" aria-label="Loading"></div>
         </div>
       </div>
     </div>
@@ -1657,6 +1671,7 @@ const renderTables = (answer: string, tables: Table[]): string => {
   }
 
   let processedAnswer = answer;
+  let replacedAny = false;
   tables.forEach(table => {
     const placeholder = `[TABLE:${table.title}]`;
     if (processedAnswer.includes(placeholder)) {
@@ -1680,8 +1695,37 @@ const renderTables = (answer: string, tables: Table[]): string => {
       tableHtml += `</table></div>`;
 
       processedAnswer = processedAnswer.replace(placeholder, tableHtml);
+      replacedAny = true;
     }
   });
+
+  // If no placeholders were present in the answer but tables exist, append them at the end
+  if (!replacedAny) {
+    const hasHtmlTable = /<table[\s>]/i.test(processedAnswer);
+    const hasTablePlaceholder = /\[TABLE:.+?\]/.test(processedAnswer);
+    if (!hasHtmlTable && !hasTablePlaceholder) {
+      const appended = tables.map(table => {
+        let tableHtml = `<div class="overflow-x-auto my-4">`;
+        tableHtml += `<table class="min-w-full border border-gray-300 rounded-lg overflow-hidden shadow-sm">`;
+        tableHtml += `<caption class="p-2 text-sm text-gray-500 font-medium text-left">${table.title}</caption>`;
+        if (table.headers && table.headers.length > 0) {
+          tableHtml += `<thead class="bg-gray-100">`;
+          tableHtml += `<tr>${table.headers.map(h => `<th class=\"p-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider\">${h}</th>`).join('')}</tr>`;
+          tableHtml += `</thead>`;
+        }
+        tableHtml += `<tbody class="divide-y divide-gray-200">`;
+        table.rows.forEach(row => {
+          tableHtml += `<tr class="bg-white">`;
+          tableHtml += row.map(cell => `<td class=\"p-3 text-sm text-gray-800\">${cell}</td>`).join('');
+          tableHtml += `</tr>`;
+        });
+        tableHtml += `</tbody>`;
+        tableHtml += `</table></div>`;
+        return tableHtml;
+      }).join('');
+      processedAnswer = `${processedAnswer}${processedAnswer ? '\n\n' : ''}${appended}`;
+    }
+  }
 
   return processedAnswer;
 };

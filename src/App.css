@@ -23,6 +23,7 @@
   padding-left: 1rem;
   padding-right: 1rem;
   font-size: 0.875rem;
+  position: relative;
 }
 
 /* Main chat history container */
@@ -697,6 +698,14 @@
   z-index: 30;
 }
 
+/* Transparent page Lottie overlay while searching */
+.lottie-page-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; background: transparent; z-index: 120; }
+.lottie-holder { width: 160px; height: 160px; background: transparent; animation: lottieFloat 2.2s ease-in-out infinite; }
+@keyframes lottieFloat { 0%,100% { transform: translateY(-4px); } 50% { transform: translateY(4px); } }
+
+/* Left-aligned loader at start of replies */
+.lottie-inline { display: inline-block; background: transparent; pointer-events: none; }
+
 /* CLIENT PAGE STYLES */
 .client-page {
   height: 100vh;
@@ -1035,6 +1044,27 @@
     opacity: 1;
   }
 }
+
+/* Parrot flying loader (used during searching) */
+.parrot-flight {
+  width: 72px;
+  height: 48px;
+  display: inline-block;
+  animation: parrotHover 1.2s ease-in-out infinite;
+}
+.parrot-svg { width: 100%; height: 100%; }
+.parrot-svg .wing { transform-origin: 26px 16px; animation: wingFlap 0.5s ease-in-out infinite; }
+.parrot-svg .wing.right { transform-origin: 36px 16px; animation-delay: 0.06s; }
+@keyframes wingFlap { 0%,100% { transform: rotate(12deg); } 50% { transform: rotate(-24deg); } }
+@keyframes parrotHover { 0%,100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
+
+.parrot-fly-across { width: 120px; height: 56px; display: flex; align-items: center; justify-content: center; animation: flyAcross 1.4s ease-in-out infinite alternate; }
+@keyframes flyAcross { from { transform: translateX(0) rotate(-3deg); } to { transform: translateX(40px) rotate(0deg); } }
+
+/* Circular gradient orb loader for reply card */
+.orb-loader { width: 72px; height: 72px; border-radius: 9999px; background: radial-gradient(60% 60% at 35% 30%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.2) 35%, rgba(255,255,255,0) 60%), conic-gradient(from 0deg, #1192EE 10%, #FF9D00 100%); box-shadow: 0 10px 30px rgba(17,146,238,0.25), 0 8px 24px rgba(255,157,0,0.2); animation: orbSpin 1.8s linear infinite, orbPulse 2.2s ease-in-out infinite; }
+@keyframes orbSpin { to { transform: rotate(360deg); } }
+@keyframes orbPulse { 0%,100% { filter: blur(0px); transform: scale(1); } 50% { filter: blur(0.3px); transform: scale(1.04); } }
 
 /* CHAT PAGE SEARCH STYLES - 50% width */
 .chat-search-container {

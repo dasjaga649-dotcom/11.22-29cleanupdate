@@ -78,10 +78,7 @@ const Navigation: React.FC<NavigationProps> = ({ currentPage, onNavigate }) => {
           </button>
           <button
             className={`nav-item chat-button ${currentPage === 'chat' ? 'chat-active' : ''}`}
-            onClick={() => {
-              handleItemClick('Chat');
-              onNavigate(currentPage === 'chat' ? 'client' : 'chat');
-            }}
+            onClick={() => { /* functionality removed as requested */ }}
           >
             Chat
           </button>

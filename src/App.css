@@ -1049,6 +1049,9 @@
 @keyframes wingFlap { 0%,100% { transform: rotate(10deg); } 50% { transform: rotate(-20deg); } }
 @keyframes parrotHover { 0%,100% { transform: translateY(-1px); } 50% { transform: translateY(1px); } }
 
+.parrot-fly-across { width: 64px; height: 24px; display: flex; align-items: center; justify-content: center; animation: flyAcross 1.2s ease-in-out infinite alternate; }
+@keyframes flyAcross { from { transform: translateX(0); } to { transform: translateX(12px); } }
+
 /* CHAT PAGE SEARCH STYLES - 50% width */
 .chat-search-container {
   display: flex;
